@@ -66,3 +66,19 @@ embedded scripts when loaded, so they're unsafe for save files.
 
 `.github/workflows/checks.yml` installs the pinned `gdtoolkit` and Godot
 4.8-stable for Linux, then runs `tools/check.sh` on every push and PR.
+
+## Gotchas we hit (each is now covered by a test or a check)
+
+- **Fast tests:** run Godot with `--fixed-fps 60`. It simulates exact 1/60 s
+  physics steps as fast as the CPU allows. Don't use `Engine.time_scale` for
+  this: it makes each physics step bigger, so the simulation changes.
+- **VehicleBody3D:** don't write `angular_velocity` every physics tick. It fights
+  the wheel simulation and halves acceleration. Change it only when it's actually
+  over a limit (see `PickupTruck.MAX_SPIN`, guarded by the first-hill test).
+- **Teleporting a body:** set its state through `PhysicsServer3D.body_set_state`
+  (see `PickupTruck.teleport`), so it works mid-crash or while the body sleeps.
+- **Thin ground:** CSG/trimesh ground is a hollow skin, and something that gets
+  inside falls forever. Cap spin speed and keep a rescue that pops the truck back
+  on top (`RunController.RESCUE_DEPTH`).
+- **Screenshots and scratch scripts** must set `SaveStore.default_path` to a
+  scratch file, or they overwrite the player's real save.

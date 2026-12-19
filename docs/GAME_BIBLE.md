@@ -73,6 +73,7 @@ Write down what you noticed while playing. Be specific: what happened, where, an
 | 2026-12-19 | 😀 | Tried 3 driving prototypes on the same hill: A real-ish (steady, grippy), B bouncy (soft springs, big wheelies), C arcade (homemade ray springs, snappy). We liked A best. | Kept A; its numbers are now the `VehicleTuning` defaults. Deleted B and C. |
 | 2026-12-19 | 😕 | Pressing brake made the truck back up, so it kept reversing; and it was a bit too easy. | Brake only stops now (checked by a test). Bumps grow faster and get bigger. |
 | 2026-12-19 | 😕 | After a crash the truck could turn off the side of the mountain and fall, or get stuck tipped over; pressing R reset the distance but not the truck. | Truck is held to the road (it can only tip nose up/down), R teleports it straight through the physics engine, and being tipped over and stuck for 1.5 s starts a new run. All covered by tests/test_reset.gd. |
+| 2026-12-19 | 🛠️ | Red-team testing: random button mashing (12 min, 3 mountains), every slider at both ends, big drops onto chunk seams. Found: max air spin wedged the truck through the ground; some slider ends made the truck undrivable; an out-of-gas truck could rock in a dip forever. | Spin capped at ~1 flip/s, under-ground rescue, 10 s coasting limit, slider ranges narrowed. All kept as tests in tests/test_red_team.gd and tests/test_reset.gd. |
 
 ## Words we've learned
 
