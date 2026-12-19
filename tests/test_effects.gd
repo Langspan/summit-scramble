@@ -35,6 +35,22 @@ func test_engine_revs_with_speed_and_dust_only_while_driving() -> void:
 	await _finish(main)
 
 
+func test_engine_is_quiet_unless_pressing_gas() -> void:
+	var main := await _start()
+	var effects: TruckEffects = main.find_child("Effects")
+	await physics_frames(60)
+	var idle_volume := db_to_linear(effects.engine.volume_db)
+	check(idle_volume < 0.1, "idle engine is very quiet (%.2f)" % idle_volume)
+	Input.action_press("gas")
+	await physics_frames(60)
+	var gas_volume := db_to_linear(effects.engine.volume_db)
+	check(gas_volume > idle_volume * 4.0, "pressing gas makes it louder (%.2f)" % gas_volume)
+	Input.action_release("gas")
+	await physics_frames(90)
+	check(db_to_linear(effects.engine.volume_db) < 0.1, "letting go makes it quiet again")
+	await _finish(main)
+
+
 func _start() -> Node:
 	var main := (load(MAIN_SCENE) as PackedScene).instantiate()
 	tree.root.add_child(main)

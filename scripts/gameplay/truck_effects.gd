@@ -4,7 +4,9 @@
 class_name TruckEffects
 extends Node
 
-const ENGINE_VOLUME_DB := -12.0
+## Engine loudness (0 to 1): a soft idle, louder only while pressing gas.
+const ENGINE_IDLE_VOLUME := 0.04
+const ENGINE_GAS_VOLUME := 0.35
 const ENGINE_IDLE_PITCH := 0.8
 const ENGINE_PITCH_PER_SPEED := 0.05
 const ENGINE_PITCH_FOR_GAS := 0.35
@@ -28,7 +30,7 @@ var _bonked := false
 
 func _ready() -> void:
 	engine.stream = SoundSynth.engine_loop()
-	engine.volume_db = ENGINE_VOLUME_DB
+	engine.volume_db = linear_to_db(ENGINE_IDLE_VOLUME)
 	engine.pitch_scale = ENGINE_IDLE_PITCH
 	engine.autoplay = true
 	add_child(engine)
@@ -50,7 +52,10 @@ func _process(delta: float) -> void:
 	var gas := Input.get_action_strength("gas") if not truck.out_of_fuel else 0.0
 	var speed := truck.linear_velocity.length()
 	var goal := ENGINE_IDLE_PITCH + speed * ENGINE_PITCH_PER_SPEED + gas * ENGINE_PITCH_FOR_GAS
-	engine.pitch_scale = lerpf(engine.pitch_scale, goal, 1.0 - exp(-ENGINE_SMOOTHING * delta))
+	var blend := 1.0 - exp(-ENGINE_SMOOTHING * delta)
+	engine.pitch_scale = lerpf(engine.pitch_scale, goal, blend)
+	var loudness := lerpf(ENGINE_IDLE_VOLUME, ENGINE_GAS_VOLUME, gas)
+	engine.volume_db = linear_to_db(lerpf(db_to_linear(engine.volume_db), loudness, blend))
 	var kicking_dirt := truck.is_on_ground() and gas > 0.0 and speed > DUST_MIN_SPEED
 	for dust in _dust:
 		dust.emitting = kicking_dirt

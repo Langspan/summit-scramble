@@ -63,10 +63,9 @@ static func engine_loop() -> AudioStreamWAV:
 		0.5,
 		func(t: float) -> float:
 			var base := 56.0
-			var buzz := sin(TAU * base * t) + 0.5 * sin(TAU * base * 2.0 * t + 0.3)
-			buzz += 0.25 * sin(TAU * base * 3.0 * t + 1.1)
-			var putt := 0.6 + 0.4 * absf(sin(TAU * base * 0.25 * t))
-			return buzz * putt * 0.22
+			var hum := sin(TAU * base * t) + 0.3 * sin(TAU * base * 2.0 * t + 0.3)
+			var putt := 0.75 + 0.25 * absf(sin(TAU * base * 0.25 * t))
+			return hum * putt * 0.3
 	)
 	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	stream.loop_end = int(0.5 * RATE)
