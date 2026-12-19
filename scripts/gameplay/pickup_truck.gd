@@ -5,11 +5,21 @@
 class_name PickupTruck
 extends VehicleBody3D
 
+## Drove through a coin or fuel can (a Pickup.Kind).
+signal picked_up(kind: int)
+## All wheels touched down after being in the air; impact is the downward speed.
+signal landed(impact: float, air_seconds: float)
+
 const WHEEL_RADIUS := 0.31
 const WHEEL_REST := 0.2
 const AIR_TORQUE_PER_KG := 0.3
+const MIN_AIR_SECONDS := 0.15
 
 @export var tuning: VehicleTuning
+
+## No fuel: the gas pedal does nothing, so the truck coasts to a stop.
+var out_of_fuel := false
+var air_seconds := 0.0
 
 var _wheels: Array[VehicleWheel3D] = []
 var _tires: Array[Node3D] = []
@@ -53,12 +63,19 @@ func is_on_ground() -> bool:
 	return _wheels.any(func(w: VehicleWheel3D) -> bool: return w.is_in_contact())
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var gas := Input.get_action_strength("gas")
 	var braking := Input.get_action_strength("brake")
+	if out_of_fuel:
+		gas = 0.0
 	engine_force = gas * tuning.engine_force
 	brake = braking * tuning.brake_force
-	if not is_on_ground():
+	if is_on_ground():
+		if air_seconds > MIN_AIR_SECONDS:
+			landed.emit(-linear_velocity.y, air_seconds)
+		air_seconds = 0.0
+	else:
+		air_seconds += delta
 		var torque := (gas - braking) * tuning.air_spin_torque * mass * AIR_TORQUE_PER_KG
 		apply_torque(Vector3(0.0, 0.0, -torque))
 

@@ -77,6 +77,7 @@ func _build_chunk(index: int) -> Node3D:
 	ground.material = _ground_material
 	chunk.add_child(ground)
 	Scenery.decorate(chunk, from, CHUNK, profile)
+	PickupLayout.place(chunk, from, CHUNK, profile)
 	for meters in range(int(from), int(from + CHUNK), SIGN_EVERY):
 		if meters > 0:
 			_add_sign(chunk, meters)
