@@ -3,6 +3,7 @@
 extends SceneTree
 
 const TEST_DIR := "res://tests"
+const TEST_SAVE := "user://test_game_save.json"
 
 
 func _initialize() -> void:
@@ -10,6 +11,8 @@ func _initialize() -> void:
 
 
 func _run_all() -> void:
+	SaveStore.default_path = TEST_SAVE
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SAVE))
 	var failed := 0
 	var ran := 0
 	for file_name in DirAccess.get_files_at(TEST_DIR):
@@ -33,6 +36,7 @@ func _run_all() -> void:
 				print("  FAIL  %s::%s" % [file_name, name])
 				for failure in test.failures:
 					print("          - " + failure)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SAVE))
 	print("%d tests, %d failed" % [ran, failed])
 	print("TESTS FAILED" if failed > 0 or ran == 0 else "TESTS PASSED")
 	quit(1 if failed > 0 or ran == 0 else 0)

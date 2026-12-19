@@ -5,8 +5,14 @@ extends RefCounted
 
 const DEFAULT_PATH := "user://save.json"
 
+## Where load_data/save_data go when no path is given. Tests point this elsewhere
+## so they never touch the player's real save.
+static var default_path := DEFAULT_PATH
 
-static func load_data(path: String = DEFAULT_PATH) -> SaveData:
+
+static func load_data(path: String = "") -> SaveData:
+	if path.is_empty():
+		path = default_path
 	if not FileAccess.file_exists(path):
 		return SaveData.new()
 	var json := JSON.new()
@@ -15,7 +21,9 @@ static func load_data(path: String = DEFAULT_PATH) -> SaveData:
 	return SaveData.from_dict(json.data)
 
 
-static func save_data(data: SaveData, path: String = DEFAULT_PATH) -> Error:
+static func save_data(data: SaveData, path: String = "") -> Error:
+	if path.is_empty():
+		path = default_path
 	var tmp_path := path + ".tmp"
 	var file := FileAccess.open(tmp_path, FileAccess.WRITE)
 	if file == null:

@@ -1,9 +1,10 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/truck.tscn" id="truck"]
 [ext_resource type="Script" path="res://scripts/gameplay/hill.gd" id="hill"]
 [ext_resource type="Script" path="res://scripts/gameplay/follow_camera.gd" id="camera"]
 [ext_resource type="Script" path="res://scripts/gameplay/run_controller.gd" id="run"]
+[ext_resource type="Script" path="res://scripts/gameplay/best_flag.gd" id="best_flag"]
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="hud"]
 [ext_resource type="Script" path="res://scripts/ui/debug_menu.gd" id="debug_menu"]
 
@@ -46,6 +47,11 @@ target = NodePath("../Truck")
 [node name="Run" type="Node" parent="." node_paths=PackedStringArray("truck")]
 script = ExtResource("run")
 truck = NodePath("../Truck")
+
+[node name="BestFlag" type="Node3D" parent="." node_paths=PackedStringArray("run", "hill")]
+script = ExtResource("best_flag")
+run = NodePath("../Run")
+hill = NodePath("../Hill")
 
 [node name="Hud" type="CanvasLayer" parent="." node_paths=PackedStringArray("run")]
 script = ExtResource("hud")
