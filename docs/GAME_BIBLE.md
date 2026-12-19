@@ -1,0 +1,85 @@
+# Game Bible: Summit Scramble
+
+The living source of truth for what the game *is* and how it should *feel*.
+Every session reads this. Update it whenever we learn something about the fun.
+
+## Core fantasy
+
+You're driving a tiny, bouncy buggy up a ridiculous mountain. It wobbles,
+bounces, nearly flips... and you *just* make it over the next hill. One more try
+and you'll go farther.
+
+## Core loop (build this first, nothing else until it's fun)
+
+1. Drive up and over bumpy hills.
+2. Manage momentum: too fast means flipping, too slow means rolling back.
+3. The run ends when you flip onto your head (or later, run out of fuel).
+4. See how far you got, then restart instantly (under 1 second) and try again.
+
+Later, only once the loop is fun: coins, fuel cans, a best-distance marker,
+upgrades (engine, grip, suspension), new vehicles, and new worlds.
+
+## Controls
+
+| Action | Keyboard | Later |
+|---|---|---|
+| Gas | → or D | right side of touch screen / gamepad RT |
+| Brake / reverse | ← or A | left side / gamepad LT |
+| Tilt in the air | the same keys while airborne | the same |
+| Restart | R | button |
+
+Two buttons are enough to play. A young kid must be able to play without instructions.
+
+## Feel targets
+
+Each of these should eventually become a test or a debug-menu readout.
+
+- **Bouncy, not floaty.** Landing from a jump makes the buggy squish and bounce 1–2 times, then settle.
+- **Wheelies are possible** on a steep hill with full gas, and they're the main way you flip.
+- **Air control:** gas or brake while airborne gently spins the buggy forward or back.
+- **Rolling back down** a hill that's too steep should feel funny, not frustrating.
+- **Camera:** follows smoothly from the side and slightly above, and zooms out a little at speed.
+- **First hill:** gentle enough to always succeed on run 1, so the first moment is a win.
+
+## Current priorities
+
+1. [ ] Drivable buggy (VehicleBody3D, 4 wheels) on a hill with a follow camera
+2. [ ] Debug menu (F1 or a ⚙️ button) with live sliders for every `VehicleTuning` value
+3. [ ] Distance counter + flip detection + instant restart
+4. [ ] Endless bumpy terrain (seeded, so tests are repeatable)
+
+## Fun / not-fun log
+
+Write down what you noticed while playing. Be specific: what happened, where, and what you expected.
+
+| Date | Fun 😀 or not 😕 | What happened | What we changed |
+|---|---|---|---|
+| | | | |
+
+## Words we've learned
+
+Ask Claude to teach any of these whenever they come up.
+
+- **VehicleBody3D**: Godot's ready-made car body. It has wheels with springs.
+- **VehicleWheel3D**: one wheel. It sets grip (friction slip), suspension, and steering.
+- **Suspension**: the springs between the wheels and the body. Stiffer is less bouncy.
+- **Damping**: how fast the bouncing stops.
+- **Grip (friction slip)**: how much the tires stick before they spin.
+- **Torque / engine force**: the push that turns the wheels.
+- **Center of mass**: the buggy's balance point. Lower means harder to flip.
+- **Physics tick**: Godot updates physics 60 times a second.
+
+## How we build (voice workflow)
+
+- **Fun first.** Ask "is this fun?" after every change. If not, say exactly why.
+- **Prototypes, not perfection.** For a new mechanic, say "make 3 quick prototypes
+  of ___" and play them all. Keep the winner and delete the rest.
+- **Show, don't tell.** Play, then describe the exact moment: "when I land the
+  second jump, it bounces 4 times and that's annoying." Screenshots, screen
+  recordings, or a reference video help ("make it bounce like this").
+- **Detailed feedback beats vague feedback.** "Make it better" is weak.
+  "The front wheels lift too easily on the first hill" is great.
+- **Keep going until it feels right.** Iterate on one thing at a time with
+  the debug menu sliders, then save the good numbers.
+- **One agent at a time** unless the tasks really don't touch each other (e.g. a
+  sound effect and a new hill shape).
