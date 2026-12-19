@@ -13,11 +13,14 @@ and you'll go farther.
 
 1. Drive up and over bumpy hills.
 2. Manage momentum: too fast means flipping, too slow means rolling back.
-3. The run ends when you flip onto your head (or later, run out of fuel).
+3. The run ends when you flip onto your head or run out of fuel.
 4. See how far you got, then restart instantly (under 1 second) and try again.
 
-Later, only once the loop is fun: coins, fuel cans, a best-distance marker,
-upgrades (engine, grip, suspension), new vehicles, and new worlds.
+Once the loop was fun we added: chiming coins, fuel cans with a gauge (fuel
+only burns while pressing gas), a best-distance flag, cheers with bonus coins
+for big air and flips, scenery, engine sound, dust and landing shake.
+Still to come: upgrades (engine, grip, suspension) bought with saved coins,
+new vehicles, and new worlds (e.g. snow with less grip, the moon with low gravity).
 
 ## Controls
 

@@ -24,4 +24,8 @@ every run.
 
 ## Status
 
-🚧 Just getting started: a sunny field and a placeholder car. The climbing comes next!
+Playable! Drive a little red pickup up an endless, ever-bumpier mountain.
+Grab chiming coins and fuel cans, catch big air, try for flips, and beat the
+flag at your best distance. Press F1 (or Tune) to change how the truck drives.
+
+Controls: → gas, ← brake, R start over. In the air, → and ← tip the truck.
