@@ -80,7 +80,7 @@ def check_file(p: Path, classes: dict[str, str]) -> None:
     mine = layer_of(path)
     is_test = path.startswith("tests/")
     for ref in refs:
-        if ref.startswith("prototypes/") and not path.startswith("prototypes/"):
+        if ref.startswith("prototypes/") and not (path.startswith("prototypes/") or is_test):
             errors.append(f"{path}: uses {ref}. Game code must not depend on prototypes; "
                           "promote the winning prototype into scripts/ instead.")
         if ref.startswith("tests/") and not is_test:

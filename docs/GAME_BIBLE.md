@@ -56,9 +56,9 @@ small wheels.
 
 ## Current priorities
 
-1. [ ] Drivable buggy (VehicleBody3D, 4 wheels) on a hill with a follow camera
+1. [x] Drivable truck (VehicleBody3D, 4 wheels) on a hill with a follow camera
 2. [ ] Debug menu (F1 or a ⚙️ button) with live sliders for every `VehicleTuning` value
-3. [ ] Distance counter + flip detection + instant restart
+3. [x] Distance counter + flip detection + instant restart
 4. [ ] Endless bumpy terrain (seeded, so tests are repeatable)
 
 ## Fun / not-fun log
@@ -67,7 +67,7 @@ Write down what you noticed while playing. Be specific: what happened, where, an
 
 | Date | Fun 😀 or not 😕 | What happened | What we changed |
 |---|---|---|---|
-| | | | |
+| 2026-12-19 | 😀 | Tried 3 driving prototypes on the same hill: A real-ish (steady, grippy), B bouncy (soft springs, big wheelies), C arcade (homemade ray springs, snappy). We liked A best. | Kept A; its numbers are now the `VehicleTuning` defaults. Deleted B and C. |
 
 ## Words we've learned
 

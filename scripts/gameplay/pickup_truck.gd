@@ -1,0 +1,78 @@
+## The drivable red pickup: Godot's VehicleBody3D (a car body with springy
+## wheels). It drives along its +Z, so the scene turns it to face up the hill.
+## Child VehicleWheel3D nodes are named like the model's wheels; the model's
+## tires move onto them so they spin and bounce.
+class_name PickupTruck
+extends VehicleBody3D
+
+const WHEEL_RADIUS := 0.31
+const WHEEL_REST := 0.2
+const AIR_TORQUE_PER_KG := 0.3
+
+@export var tuning: VehicleTuning
+
+var _wheels: Array[VehicleWheel3D] = []
+var _tires: Array[Node3D] = []
+
+@onready var _model: Node3D = $Model
+
+
+func _ready() -> void:
+	if tuning == null:
+		tuning = VehicleTuning.new()
+	for child in get_children():
+		var wheel := child as VehicleWheel3D
+		if wheel == null:
+			continue
+		var tire: Node3D = _model.find_child(wheel.name, false)
+		tire.reparent(wheel, true)
+		tire.position = Vector3.ZERO
+		_wheels.append(wheel)
+		_tires.append(tire)
+	apply_tuning()
+
+
+## Copies the tuning numbers onto the body and wheels. Call after changing them.
+func apply_tuning() -> void:
+	mass = tuning.mass
+	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
+	center_of_mass = Vector3(0.0, tuning.center_of_mass_height, 0.0)
+	for wheel in _wheels:
+		wheel.wheel_radius = WHEEL_RADIUS
+		wheel.wheel_rest_length = WHEEL_REST
+		wheel.suspension_travel = tuning.suspension_travel
+		wheel.suspension_stiffness = tuning.suspension_stiffness
+		wheel.suspension_max_force = tuning.mass * 60.0
+		wheel.damping_compression = tuning.damping
+		wheel.damping_relaxation = tuning.damping * 1.3
+		wheel.wheel_friction_slip = tuning.wheel_grip
+		wheel.use_as_traction = true
+
+
+func is_on_ground() -> bool:
+	return _wheels.any(func(w: VehicleWheel3D) -> bool: return w.is_in_contact())
+
+
+func _physics_process(_delta: float) -> void:
+	var drive := Input.get_action_strength("gas") - Input.get_action_strength("brake")
+	var forward_speed := linear_velocity.dot(global_basis.z)
+	if drive < 0.0 and forward_speed > 1.0:
+		engine_force = 0.0
+		brake = tuning.brake_force
+	else:
+		engine_force = drive * tuning.engine_force
+		brake = 0.0
+	if not is_on_ground():
+		var torque := drive * tuning.air_spin_torque * mass * AIR_TORQUE_PER_KG
+		apply_torque(Vector3(0.0, 0.0, -torque))
+
+
+func _process(_delta: float) -> void:
+	for i in _wheels.size():
+		var wheel := _wheels[i]
+		var lift := 0.0
+		if wheel.is_in_contact():
+			var center := wheel.get_contact_point() + wheel.get_contact_normal() * WHEEL_RADIUS
+			lift = maxf((center - wheel.global_position).dot(global_basis.y), 0.0)
+		# WHY: VehicleWheel3D reports its center cm too low; lift only the picture.
+		_tires[i].global_position = wheel.global_position + global_basis.y * lift
