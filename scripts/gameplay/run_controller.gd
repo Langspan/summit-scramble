@@ -8,7 +8,9 @@ signal cheered(text: String, bonus_coins: int)
 ## A new run began (after R, a flip or running out of fuel).
 signal restarted
 
+## Seconds upside down, or tipped over and stuck, before a new run starts.
 const FLIP_SECONDS := 1.5
+const TIPPED_UP := 0.5
 const OUT_OF_FUEL_SECONDS := 2.0
 const STOPPED_SPEED := 0.4
 ## Seconds of full gas a full tank lasts. Fuel only burns while pressing gas.
@@ -28,7 +30,7 @@ var previous_best_m := 0
 var coins := 0
 var total_coins := 0
 var fuel := 1.0
-var upside_down_seconds := 0.0
+var tipped_seconds := 0.0
 var out_of_fuel_seconds := 0.0
 var runs := 1
 var _start: Transform3D
@@ -66,16 +68,17 @@ func _physics_process(delta: float) -> void:
 	truck.out_of_fuel = fuel <= 0.0
 	if not truck.is_on_ground():
 		_air_spin += truck.angular_velocity.z * delta
-	if truck.global_basis.y.y < 0.0:
-		upside_down_seconds += delta
-	else:
-		upside_down_seconds = 0.0
 	var stopped := truck.linear_velocity.length() < STOPPED_SPEED
+	var up := truck.global_basis.y.y
+	if up < 0.0 or (up < TIPPED_UP and stopped):
+		tipped_seconds += delta
+	else:
+		tipped_seconds = 0.0
 	if truck.out_of_fuel and stopped:
 		out_of_fuel_seconds += delta
 	else:
 		out_of_fuel_seconds = 0.0
-	if upside_down_seconds > FLIP_SECONDS or out_of_fuel_seconds > OUT_OF_FUEL_SECONDS:
+	if tipped_seconds > FLIP_SECONDS or out_of_fuel_seconds > OUT_OF_FUEL_SECONDS:
 		restart()
 
 
@@ -103,13 +106,11 @@ func restart() -> void:
 	distance_m = 0
 	coins = 0
 	fuel = 1.0
-	upside_down_seconds = 0.0
+	tipped_seconds = 0.0
 	out_of_fuel_seconds = 0.0
 	_air_spin = 0.0
 	truck.out_of_fuel = false
-	truck.linear_velocity = Vector3.ZERO
-	truck.angular_velocity = Vector3.ZERO
-	truck.global_transform = _start
+	truck.teleport(_start)
 	get_tree().call_group("pickup", "reset")
 	restarted.emit()
 

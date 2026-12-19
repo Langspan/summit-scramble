@@ -59,6 +59,20 @@ func apply_tuning() -> void:
 		wheel.use_as_traction = true
 
 
+## Puts the truck at a spot, standing still. Sets the physics state directly
+## so it works even mid-crash or while the body sleeps.
+func teleport(to: Transform3D) -> void:
+	var body := get_rid()
+	PhysicsServer3D.body_set_state(body, PhysicsServer3D.BODY_STATE_TRANSFORM, to)
+	PhysicsServer3D.body_set_state(body, PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY, Vector3.ZERO)
+	PhysicsServer3D.body_set_state(body, PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY, Vector3.ZERO)
+	PhysicsServer3D.body_set_state(body, PhysicsServer3D.BODY_STATE_SLEEPING, false)
+	global_transform = to
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+	air_seconds = 0.0
+
+
 func is_on_ground() -> bool:
 	return _wheels.any(func(w: VehicleWheel3D) -> bool: return w.is_in_contact())
 

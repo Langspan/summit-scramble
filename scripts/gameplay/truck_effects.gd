@@ -54,10 +54,10 @@ func _process(delta: float) -> void:
 	var kicking_dirt := truck.is_on_ground() and gas > 0.0 and speed > DUST_MIN_SPEED
 	for dust in _dust:
 		dust.emitting = kicking_dirt
-	if run.upside_down_seconds > BONK_AFTER and not _bonked:
+	if run.tipped_seconds > BONK_AFTER and not _bonked:
 		_bonk.play()
 		_bonked = true
-	elif run.upside_down_seconds == 0.0:
+	elif run.tipped_seconds == 0.0:
 		_bonked = false
 
 
