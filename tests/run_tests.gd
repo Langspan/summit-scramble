@@ -3,7 +3,6 @@
 extends SceneTree
 
 const TEST_DIR := "res://tests"
-const TEST_SAVE := "user://test_game_save.json"
 
 
 func _initialize() -> void:
@@ -11,8 +10,10 @@ func _initialize() -> void:
 
 
 func _run_all() -> void:
-	SaveStore.default_path = TEST_SAVE
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SAVE))
+	# WHY: one file per test run, so runs at the same time can't share a best score.
+	var test_save := "user://test_game_save_%d.json" % OS.get_process_id()
+	SaveStore.default_path = test_save
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save))
 	var failed := 0
 	var ran := 0
 	for file_name in DirAccess.get_files_at(TEST_DIR):
@@ -36,7 +37,7 @@ func _run_all() -> void:
 				print("  FAIL  %s::%s" % [file_name, name])
 				for failure in test.failures:
 					print("          - " + failure)
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SAVE))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save))
 	print("%d tests, %d failed" % [ran, failed])
 	print("TESTS FAILED" if failed > 0 or ran == 0 else "TESTS PASSED")
 	quit(1 if failed > 0 or ran == 0 else 0)
