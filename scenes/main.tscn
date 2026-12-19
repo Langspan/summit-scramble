@@ -49,9 +49,10 @@ current = true
 script = ExtResource("camera")
 target = NodePath("../Truck")
 
-[node name="Run" type="Node" parent="." node_paths=PackedStringArray("truck")]
+[node name="Run" type="Node" parent="." node_paths=PackedStringArray("truck", "hill")]
 script = ExtResource("run")
 truck = NodePath("../Truck")
+hill = NodePath("../Hill")
 
 [node name="BestFlag" type="Node3D" parent="." node_paths=PackedStringArray("run", "hill")]
 script = ExtResource("best_flag")

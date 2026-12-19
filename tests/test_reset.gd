@@ -98,6 +98,38 @@ func test_tilted_but_moving_is_not_stuck() -> void:
 	await _finish(main)
 
 
+func test_spinning_is_capped_even_at_max_air_spin() -> void:
+	var main := await _start()
+	var truck: PickupTruck = main.find_child("Truck")
+	truck.tuning.air_spin_torque = DebugMenu.range_of(truck.tuning, "air_spin_torque").y
+	truck.teleport(Transform3D(truck.global_basis, Vector3(20.0, 40.0, 0.0)))
+	Input.action_press("gas")
+	await physics_frames(60)
+	Input.action_release("gas")
+	check(
+		absf(truck.angular_velocity.z) <= PickupTruck.MAX_SPIN + 0.01,
+		"spin is capped (%.1f rad/s)" % truck.angular_velocity.z
+	)
+	await _finish(main)
+
+
+func test_a_truck_under_the_ground_is_popped_back_on_top() -> void:
+	var main := await _start()
+	var truck: PickupTruck = main.find_child("Truck")
+	var run: RunController = main.find_child("Run")
+	var hill: Hill = main.find_child("Hill")
+	var x := 150.0
+	truck.teleport(
+		Transform3D(truck.global_basis, Vector3(x, hill.profile.height_at(x) - 5.0, 0.0))
+	)
+	await physics_frames(30)
+	var p := truck.global_position
+	check(p.y > hill.profile.height_at(p.x) - 0.5, "truck is back on top of the hill")
+	check(absf(p.x - x) < 3.0, "at the same spot, not sent back to the start")
+	check_eq(run.runs, 1, "the run keeps going")
+	await _finish(main)
+
+
 func _start() -> Node:
 	var main := (load(MAIN_SCENE) as PackedScene).instantiate()
 	tree.root.add_child(main)

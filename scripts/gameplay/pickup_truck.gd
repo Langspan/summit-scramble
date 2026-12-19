@@ -14,6 +14,9 @@ const WHEEL_RADIUS := 0.31
 const WHEEL_REST := 0.2
 const AIR_TORQUE_PER_KG := 0.3
 const MIN_AIR_SECONDS := 0.15
+## Fastest the truck may spin (rad/s), about one flip a second. Faster spins
+## can wedge the truck into the ground.
+const MAX_SPIN := 6.0
 
 @export var tuning: VehicleTuning
 
@@ -91,7 +94,11 @@ func _physics_process(delta: float) -> void:
 	else:
 		air_seconds += delta
 		var torque := (gas - braking) * tuning.air_spin_torque * mass * AIR_TORQUE_PER_KG
-		apply_torque(Vector3(0.0, 0.0, -torque))
+		var spin_after := angular_velocity.z - signf(torque) * 0.5
+		if absf(spin_after) < MAX_SPIN:
+			apply_torque(Vector3(0.0, 0.0, -torque))
+		if absf(angular_velocity.z) > MAX_SPIN:
+			angular_velocity.z = clampf(angular_velocity.z, -MAX_SPIN, MAX_SPIN)
 
 
 func _process(_delta: float) -> void:

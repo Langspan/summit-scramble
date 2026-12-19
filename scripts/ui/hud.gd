@@ -62,7 +62,7 @@ func _process(_delta: float) -> void:
 		lines.append("Best: %d m" % run.best_m)
 	if run.tipped_seconds > SHOW_MESSAGE_AFTER:
 		lines.append(FLIP_MESSAGES[run.runs % FLIP_MESSAGES.size()])
-	elif run.out_of_fuel_seconds > SHOW_MESSAGE_AFTER:
+	elif run.fuel <= 0.0:
 		lines.append(OUT_OF_GAS)
 	lines.append(CONTROLS)
 	_info.text = "\n".join(lines)
