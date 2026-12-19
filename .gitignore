@@ -23,3 +23,6 @@ mono_crash.*.json
 
 # Local Claude Code settings (personal, not shared)
 .claude/settings.local.json
+
+# Private names that must never be committed (checked by tools/check_project.py)
+.private-words

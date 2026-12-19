@@ -12,6 +12,7 @@ NODE_APIS = re.compile(r"^extends\s+(Node|Node2D|Node3D|Control|CanvasItem)\b|ge
 RES_PATH = re.compile(r"res://([\w/.\-]+)")
 MAX_CLAUDE_LINES = 200
 MAX_CORE_RULES = 8
+PRIVATE_WORDS = ROOT / ".private-words"
 errors: list[str] = []
 
 
@@ -126,7 +127,27 @@ def check_orphan_uids() -> None:
             errors.append(f"{rel(p)}: leftover .uid for a deleted file. Delete it.")
 
 
+def check_private_words() -> None:
+    """The repo is public. .private-words (gitignored, one per line) lists names that must never appear."""
+    if not PRIVATE_WORDS.exists():
+        return
+    words = [w.strip().lower() for w in PRIVATE_WORDS.read_text().splitlines() if w.strip()]
+    for p in ROOT.rglob("*"):
+        parts = p.relative_to(ROOT).parts
+        if parts[0] in {".git", ".godot"} or p == PRIVATE_WORDS or not p.is_file():
+            continue
+        try:
+            text = (p.relative_to(ROOT).as_posix() + "\n" + p.read_text()).lower()
+        except (UnicodeDecodeError, OSError):
+            continue
+        for w in words:
+            if w in text:
+                errors.append(f"{rel(p)}: contains a private word from .private-words. "
+                              "This repo is public: use a generic name instead.")
+
+
 def main() -> int:
+    check_private_words()
     check_orphan_uids()
     classes = class_names()
     for p in game_files():

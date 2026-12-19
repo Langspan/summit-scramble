@@ -41,6 +41,19 @@ Each of these should eventually become a test or a debug-menu readout.
 - **Camera:** follows smoothly from the side and slightly above, and zooms out a little at speed.
 - **First hill:** gentle enough to always succeed on run 1, so the first moment is a win.
 
+## Look rules
+
+- **Cars always look realistic.** Whatever we ask for, a vehicle keeps believable
+  real-car proportions, parts (doors, glass, wheel wells, lights) and materials
+  (painted metal, glass, rubber). Silly ideas become a realistic version of the idea.
+  Checked by `tests/test_vehicle_looks.gd` for every scene in `scenes/vehicles/`.
+
+## Red pickup (our first car design)
+
+A small red pickup truck: a closed cab with a roof, 2 doors with a side window in
+each, a windshield and a rear window, an open bed behind the cab (no cover), and
+small wheels.
+
 ## Current priorities
 
 1. [ ] Drivable buggy (VehicleBody3D, 4 wheels) on a hill with a follow camera

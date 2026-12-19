@@ -1,4 +1,6 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/vehicles/red_pickup.tscn" id="red_pickup"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.25, 0.55, 0.95, 1)
@@ -20,12 +22,6 @@ size = Vector3(40, 1, 40)
 [sub_resource type="StandardMaterial3D" id="grass"]
 albedo_color = Color(0.35, 0.8, 0.3, 1)
 
-[sub_resource type="BoxMesh" id="placeholder_mesh"]
-size = Vector3(2, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="red"]
-albedo_color = Color(0.95, 0.25, 0.2, 1)
-
 [node name="Main" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -40,10 +36,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("ground_mesh")
 surface_material_override/0 = SubResource("grass")
 
-[node name="PlaceholderCar" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("placeholder_mesh")
-surface_material_override/0 = SubResource("red")
+[node name="RedPickup" parent="." instance=ExtResource("red_pickup")]
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 0, 3, 7)
