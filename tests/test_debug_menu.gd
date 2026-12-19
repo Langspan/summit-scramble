@@ -50,6 +50,24 @@ func test_every_tuning_number_has_a_slider_that_changes_the_truck() -> void:
 	await _finish(main)
 
 
+func test_buttons_and_text_fit_on_screen() -> void:
+	var window := Vector2i(
+		ProjectSettings.get_setting("display/window/size/viewport_width"),
+		ProjectSettings.get_setting("display/window/size/viewport_height")
+	)
+	var headless_size := tree.root.size
+	tree.root.size = window
+	var main := await _start()
+	await tree.process_frame
+	var screen := Rect2(Vector2.ZERO, Vector2(window))
+	for control: Control in main.find_children("*", "Control", true, false):
+		if control.is_visible_in_tree() and control is not Container:
+			var rect := control.get_global_rect()
+			check(screen.encloses(rect), "%s %s is on screen" % [control.name, rect])
+	await _finish(main)
+	tree.root.size = headless_size
+
+
 func _start() -> Node:
 	var main := (load(MAIN_SCENE) as PackedScene).instantiate()
 	tree.root.add_child(main)

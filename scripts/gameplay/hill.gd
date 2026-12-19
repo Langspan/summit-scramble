@@ -6,24 +6,24 @@ extends Node3D
 const CHUNK := 100.0
 const AHEAD := 300.0
 const BEHIND := 100.0
-const ROAD_WIDTH := 8.0
+const FRONT_EDGE := 4.0
+const BACK_EDGE := -30.0
 const DEPTH := 40.0
 const STEP := 1.0
 const SIGN_EVERY := 25
-const GRASS := Color(0.35, 0.75, 0.3)
+const GROUND_SHADER := preload("res://assets/shaders/ground.gdshader")
 
 @export var world_seed := 7
 @export var follow: Node3D
 
 var profile: HillProfile
 var _chunks: Dictionary[int, Node3D] = {}
-var _grass := StandardMaterial3D.new()
+var _ground_material := ShaderMaterial.new()
 
 
 func _ready() -> void:
 	profile = HillProfile.new(world_seed)
-	_grass.albedo_color = GRASS
-	_grass.roughness = 0.9
+	_ground_material.shader = GROUND_SHADER
 	_update_chunks()
 
 
@@ -71,11 +71,12 @@ func _build_chunk(index: int) -> Node3D:
 	var ground := CSGPolygon3D.new()
 	ground.name = "Ground"
 	ground.polygon = points
-	ground.depth = ROAD_WIDTH
-	ground.position.z = ROAD_WIDTH / 2.0
+	ground.depth = FRONT_EDGE - BACK_EDGE
+	ground.position.z = FRONT_EDGE
 	ground.use_collision = true
-	ground.material = _grass
+	ground.material = _ground_material
 	chunk.add_child(ground)
+	Scenery.decorate(chunk, from, CHUNK, profile)
 	for meters in range(int(from), int(from + CHUNK), SIGN_EVERY):
 		if meters > 0:
 			_add_sign(chunk, meters)

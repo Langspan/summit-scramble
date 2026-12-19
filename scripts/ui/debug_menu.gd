@@ -40,10 +40,11 @@ func _ready() -> void:
 	open_button.text = "Tune"
 	open_button.focus_mode = Control.FOCUS_NONE
 	open_button.add_theme_font_size_override("font_size", 24)
-	open_button.set_anchors_and_offsets_preset(
-		Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE
-	)
-	open_button.position += Vector2(-MARGIN, MARGIN)
+	open_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	open_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	open_button.offset_left = -MARGIN - 90.0
+	open_button.offset_right = -MARGIN
+	open_button.offset_top = MARGIN
 	open_button.pressed.connect(toggle)
 	add_child(open_button)
 	_build_panel()
