@@ -24,7 +24,7 @@ upgrades (engine, grip, suspension), new vehicles, and new worlds.
 | Action | Keyboard | Later |
 |---|---|---|
 | Gas | → or D | right side of touch screen / gamepad RT |
-| Brake / reverse | ← or A | left side / gamepad LT |
+| Brake (stops, never reverses) | ← or A | left side / gamepad LT |
 | Tilt in the air | the same keys while airborne | the same |
 | Restart | R | button |
 
@@ -59,7 +59,7 @@ small wheels.
 1. [x] Drivable truck (VehicleBody3D, 4 wheels) on a hill with a follow camera
 2. [x] Debug menu (F1 or a ⚙️ button) with live sliders for every `VehicleTuning` value
 3. [x] Distance counter + flip detection + instant restart
-4. [ ] Endless bumpy terrain (seeded, so tests are repeatable)
+4. [x] Endless bumpy terrain (seeded, so tests are repeatable)
 
 ## Fun / not-fun log
 
@@ -68,6 +68,7 @@ Write down what you noticed while playing. Be specific: what happened, where, an
 | Date | Fun 😀 or not 😕 | What happened | What we changed |
 |---|---|---|---|
 | 2026-12-19 | 😀 | Tried 3 driving prototypes on the same hill: A real-ish (steady, grippy), B bouncy (soft springs, big wheelies), C arcade (homemade ray springs, snappy). We liked A best. | Kept A; its numbers are now the `VehicleTuning` defaults. Deleted B and C. |
+| 2026-12-19 | 😕 | Pressing brake made the truck back up, so it kept reversing; and it was a bit too easy. | Brake only stops now (checked by a test). Bumps grow faster and get bigger. |
 
 ## Words we've learned
 

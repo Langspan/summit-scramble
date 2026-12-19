@@ -3,7 +3,7 @@ class_name Hud
 extends CanvasLayer
 
 const SHOW_FLIP_AFTER := 0.3
-const CONTROLS := "→ gas    ← brake / back up    R start over"
+const CONTROLS := "→ gas    ← brake    R start over"
 
 @export var run: RunController
 

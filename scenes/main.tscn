@@ -30,8 +30,9 @@ environment = SubResource("env")
 transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 10, 0)
 shadow_enabled = true
 
-[node name="Hill" type="Node3D" parent="."]
+[node name="Hill" type="Node3D" parent="." node_paths=PackedStringArray("follow")]
 script = ExtResource("hill")
+follow = NodePath("../Truck")
 
 [node name="Truck" parent="." instance=ExtResource("truck")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.15, 0)

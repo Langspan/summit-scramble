@@ -54,16 +54,12 @@ func is_on_ground() -> bool:
 
 
 func _physics_process(_delta: float) -> void:
-	var drive := Input.get_action_strength("gas") - Input.get_action_strength("brake")
-	var forward_speed := linear_velocity.dot(global_basis.z)
-	if drive < 0.0 and forward_speed > 1.0:
-		engine_force = 0.0
-		brake = tuning.brake_force
-	else:
-		engine_force = drive * tuning.engine_force
-		brake = 0.0
+	var gas := Input.get_action_strength("gas")
+	var braking := Input.get_action_strength("brake")
+	engine_force = gas * tuning.engine_force
+	brake = braking * tuning.brake_force
 	if not is_on_ground():
-		var torque := drive * tuning.air_spin_torque * mass * AIR_TORQUE_PER_KG
+		var torque := (gas - braking) * tuning.air_spin_torque * mass * AIR_TORQUE_PER_KG
 		apply_torque(Vector3(0.0, 0.0, -torque))
 
 
