@@ -57,7 +57,7 @@ small wheels.
 ## Current priorities
 
 1. [x] Drivable truck (VehicleBody3D, 4 wheels) on a hill with a follow camera
-2. [ ] Debug menu (F1 or a ⚙️ button) with live sliders for every `VehicleTuning` value
+2. [x] Debug menu (F1 or a ⚙️ button) with live sliders for every `VehicleTuning` value
 3. [x] Distance counter + flip detection + instant restart
 4. [ ] Endless bumpy terrain (seeded, so tests are repeatable)
 
