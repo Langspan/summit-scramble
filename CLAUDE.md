@@ -25,7 +25,7 @@ Rules are checks first. Prose is only for what no tool can enforce, and each
 ```sh
 tools/check.sh                                     # the gate (run before saying done)
 godot --path .                                     # play the game
-godot --headless --path . -s res://tests/run_tests.gd   # tests only
+godot --headless --fixed-fps 60 --path . -s res://tests/run_tests.gd   # tests only (fast: exact 1/60 s steps, not real time)
 gdformat scripts tests prototypes                  # auto-format (also runs after edits)
 tools/setup.sh                                     # one-time: dev tools + git hooks
 ```

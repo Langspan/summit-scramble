@@ -29,7 +29,7 @@ step "godot import (types + parse errors)"
 godot_ok --import && echo "import clean" || fail=1
 
 step "tests (headless)"
-if godot_ok -s res://tests/run_tests.gd; then grep -E '^  (ok|FAIL)|tests,' "$LOG"; else fail=1; fi
+if godot_ok --fixed-fps 60 -s res://tests/run_tests.gd; then grep -E '^  (ok|FAIL)|tests,' "$LOG"; else fail=1; fi
 
 echo
 if [ $fail -ne 0 ]; then echo "CHECKS FAILED"; exit 1; fi
